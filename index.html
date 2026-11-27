@@ -1,47 +1,83 @@
-<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1.0'>
-<title>HAMZA EVOLUTION // NEURAL OPS</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HAMZA EVOLUTION // 100-MORPH MAINFRAME</title>
 <style>
+:root{--p:#00ff41;--s:#00e5ff;--bg:#03070b;--card:rgba(6,12,22,0.86)}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
-body{background:#03070b;color:#00ff41;overflow-x:hidden}
-canvas{position:fixed;top:0;left:0;z-index:-1;opacity:0.28}
-.wrap{max-width:960px;margin:0 auto;padding:32px 18px}
-.hud{background:rgba(5,11,20,0.88);border:1px solid #00ff41;border-radius:12px;padding:24px;box-shadow:0 0 25px rgba(0,255,65,0.2);margin-bottom:22px}
-h1{font-size:2rem;color:#00ff41;letter-spacing:2px;text-shadow:0 0 10px #00ff41}
-.sub{color:#00e5ff;margin:8px 0 16px;font-size:0.95rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
-.card{background:#07101d;border:1px solid #00e5ff;border-radius:10px;padding:16px;transition:0.25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 0 18px rgba(0,229,255,0.4);border-color:#00ff41}
-.card h3{color:#ff0055;margin-bottom:8px}
-.term{background:#020408;border:1px solid #00ff41;border-radius:10px;padding:16px}
-#out{min-height:120px;max-height:240px;overflow-y:auto;color:#a7f3d0;font-size:0.9rem;line-height:1.5;margin-bottom:10px}
-.in-row{display:flex;gap:8px;align-items:center}
-input{flex:1;background:transparent;border:none;border-bottom:1px solid #00ff41;color:#00ff41;font-size:1rem;outline:none;padding:4px}
-button{background:#00ff41;color:#03070b;border:none;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer}
-</style></head><body><canvas id='mtx'></canvas><div class='wrap'>
-<div class='hud'><div>[ROOT@HAMZA-EVOLUTION // ACCESS GRANTED]</div>
-<h1>MOHD HAMZA // ARCHITECT</h1>
-<div class='sub'>Autonomous AI Swarms • Cloud-Edge Gateways • US B2B Growth & Web Systems</div>
-<p>Engineering zero-latency AI pipelines, automated B2B lead engines, and high-converting digital infrastructure.</p></div>
-<div class='hud'><h2>>_ ACTIVE SYSTEMS & SERVICES</h2><div class='grid'>
-<div class='card'><h3>01 // AI Swarm Gateways</h3><p>24/7 Hybrid Cloud-Edge multi-agent routers with zero-token SQLite FTS5 bypass.</p></div>
-<div class='card'><h3>02 // US B2B Lead & SEO</h3><p>Automated Google Map-Pack SEO, high-speed landing pages, and carrier dispatch pipelines.</p></div>
-<div class='card'><h3>03 // Native Automation</h3><p>High-precision Kotlin semantic UI engines and headless cloud verification suites.</p></div>
+body{background:var(--bg);color:var(--p);overflow-x:hidden;transition:0.4s}
+canvas{position:fixed;top:0;left:0;z-index:-1;opacity:0.36}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px}
+.hud{background:var(--card);border:1.5px solid var(--p);border-radius:var(--rad,12px);padding:22px;box-shadow:0 0 24px color-mix(in srgb,var(--p) 28%,transparent);margin-bottom:20px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.badge{background:var(--p);color:#000;padding:4px 10px;border-radius:4px;font-weight:bold;font-size:0.8rem}
+h1{font-size:2rem;text-shadow:0 0 12px var(--p);letter-spacing:2px}
+.sub{color:var(--s);margin:8px 0 14px;font-size:0.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
+.card{background:rgba(0,0,0,0.55);border:1px solid var(--s);border-radius:var(--rad,10px);padding:15px;transition:0.25s}
+.card:hover{transform:translateY(-4px) scale(1.01);border-color:var(--p);box-shadow:0 0 18px var(--s)}
+.card h3{color:var(--s);margin-bottom:6px}
+.btn{background:transparent;border:1px solid var(--p);color:var(--p);padding:7px 14px;cursor:pointer;font-weight:bold;border-radius:6px}
+.btn:hover{background:var(--p);color:#000}
+input{background:transparent;border:none;border-bottom:1px solid var(--p);color:var(--p);outline:none;width:65%;padding:4px}
+</style></head><body><canvas id="bg"></canvas><div class="wrap">
+<div class="hud"><div class="top-bar"><span id="dsn" class="badge">DESIGN #01 / 100</span>
+<button class="btn" onclick="morph()">⚡ MORPH DESIGN (REFRESH)</button></div>
+<h1>MOHD HAMZA // ROOT ARCHITECT</h1>
+<div class="sub" id="modeTxt">Autonomous AI Swarms • Cloud-Edge Gateways • Zero-Token Kernels</div>
+<p>Every refresh dynamically synthesizes a new Cyber-HUD from 100 procedural neural themes.</p></div>
+<div class="hud"><h2>>_ DEPLOYED ARSENAL</h2><div class="grid" id="cards">
+<div class="card"><h3>[01] Neural-Intrusion-Grid</h3><p>60FPS Swarm Telemetry & Multi-Agent Edge Router.</p></div>
+<div class="card"><h3>[02] ZeroDay-Container-Mesh</h3><p>Isolated Cloud Microservices & Encrypted Tunneling.</p></div>
+<div class="card"><h3>[03] US B2B Recon & SEO</h3><p>Automated Map-Pack SEO, FMCSA Pipelines & Rapid Web Systems.</p></div>
+<div class="card"><h3>[04] MCP-Cyber-Bridge</h3><p>Zero-Token SQLite FTS5 Vault indexing 3,000+ Open-Source Modules.</p></div>
 </div></div>
-<div class='term'><h3>>_ INTERACTIVE TERMINAL (Type: help, projects, services, github)</h3><br>
-<div id='out'>System ready. Type a command below and press Run...</div>
-<div class='in-row'><span>root@hamza:~#</span><input id='cmd' placeholder='help' onkeydown="if(event.key==='Enter')runCmd()"><button onclick='runCmd()'>Run</button></div></div></div>
+<div class="hud"><h3>>_ LIVE SHELL (Try: help, morph, github, services)</h3><div id="out" style="margin:10px 0;min-height:60px;color:var(--s)">Ready...</div>
+<span>root@hamza:~# </span><input id="in" placeholder="type command..." onkeydown="if(event.key==='Enter')exe()"><button class="btn" onclick="exe()">RUN</button></div>
+</div>
 <script>
-const c=document.getElementById('mtx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-const cols=Array(Math.floor(c.width/16)).fill(1);
-setInterval(()=>{x.fillStyle='rgba(3,7,11,0.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#00ff41';x.font='15px monospace';
-cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*16,y*16);cols[i]=y*16>c.height&&Math.random()>0.975?0:y+1;});},45);
-function runCmd(){const i=document.getElementById('cmd'),o=document.getElementById('out'),v=i.value.trim().toLowerCase();
-let r='Unknown command. Try: help, projects, services, github';
-if(v==='help')r='Available commands: [projects] [services] [github] [clear]';
-if(v==='projects')r='1. Neural-Intrusion-Grid | 2. ZeroDay-Container-Mesh | 3. Shadow-Workflow-Daemon | 4. MCP-Cyber-Bridge';
-if(v==='services')r='>> USA Truck Dispatching | Google Map-Pack SEO | 48-Hr High-Speed Web Dev | Custom AI Bots';
-if(v==='github'){r='Opening GitHub Mainframe...';window.open('https://github.comhamza-evolution','_blank');}
-if(v==='clear'){o.innerHTML='';i.value='';return;}
-o.innerHTML+='<div>&gt; '+v+'<br><span style="color:#00e5ff">'+r+'</span></div>';o.scrollTop=o.scrollHeight;i.value='';}
+const pals=[['#00ff41','#00e5ff','#03070b'],['#ff0055','#00f0ff','#090206'],['#facc15','#38bdf8','#0a0903'],['#a855f7','#ec4899','#07030d'],['#00f5d4','#fee440','#020b0a'],['#fb7185','#c084fc','#0c0408'],['#4ade80','#f97316','#040904'],['#38bdf8','#818cf8','#030712'],['#f43f5e','#fbbf24','#0c0204'],['#2dd4bf','#a3e635','#020a09']];
+const modes=['MATRIX DIGITAL RAIN','ORBITAL CYBER RADAR','NEURAL PARTICLE MESH','HEX BINARY STREAM','LASER TACTICAL GRID'];
+let animId,c=document.getElementById('bg'),x=c.getContext('2d');
+function resize(){c.width=innerWidth;c.height=innerHeight;} window.onresize=resize; resize();
+function morph(){
+  cancelAnimationFrame(animId);
+  const id=Math.floor(Math.random()*100);
+  const pal=pals[id%10], mode=Math.floor(id/10)%5, sharp=id>=50;
+  document.documentElement.style.setProperty('--p',pal[0]);
+  document.documentElement.style.setProperty('--s',pal[1]);
+  document.documentElement.style.setProperty('--bg',pal[2]);
+  document.documentElement.style.setProperty('--rad',sharp?'0px':'14px');
+  document.getElementById('dsn').textContent='CYBER DESIGN #'+(id+1)+' / 100 ['+modes[mode]+']';
+  startEngine(mode,pal[0],pal[1]);
+}
+function startEngine(m,p,s){
+  let t=0,pts=Array.from({length:55},()=>({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2}));
+  let cols=Array(Math.floor(c.width/18)).fill(1);
+  function loop(){
+    t+=0.03; x.fillStyle='rgba(3,7,11,0.12)'; x.fillRect(0,0,c.width,c.height);
+    if(m===0||m===3){
+      x.fillStyle=p; x.font='15px monospace';
+      cols.forEach((y,i)=>{x.fillText(m===0?String.fromCharCode(0x30A0+Math.random()*96):Math.random().toString(16).substr(2,2),i*18,y*18);cols[i]=y*18>c.height&&Math.random()>.97?0:y+1;});
+    }else if(m===1){
+      let cx=c.width/2,cy=c.height/2; x.strokeStyle=p; x.beginPath(); x.arc(cx,cy,160,0,7); x.stroke();
+      x.strokeStyle=s; x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(t)*160,cy+Math.sin(t)*160); x.stroke();
+    }else if(m===2){
+      pts.forEach(a=>{a.x=(a.x+a.vx+c.width)%c.width;a.y=(a.y+a.vy+c.height)%c.height;x.fillStyle=p;x.fillRect(a.x,a.y,3,3);
+      pts.forEach(b=>{if(Math.hypot(a.x-b.x,a.y-b.y)<110){x.strokeStyle=p+'33';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}});});
+    }else{
+      x.strokeStyle=p+'44'; for(let i=0;i<c.width;i+=45){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke();}
+      let sy=(t*120)%c.height; x.strokeStyle=s; x.beginPath(); x.moveTo(0,sy); x.lineTo(c.width,sy); x.stroke();
+    }
+    animId=requestAnimationFrame(loop);
+  } loop();
+}
+function exe(){
+  const i=document.getElementById('in'),o=document.getElementById('out'),v=i.value.trim().toLowerCase();
+  if(v==='morph'){morph();o.innerHTML='> Morphed to new Cyber Design!';}
+  else if(v==='github'){window.open('https://github.comhamza-evolution','_blank');}
+  else if(v==='services'){o.innerHTML='> US Truck Dispatching | Google Map-Pack SEO | 48-Hr Web Systems | AI Swarms';}
+  else{o.innerHTML='> Commands: [morph] [services] [github]';}
+  i.value='';
+}
+morph();
 </script></body></html>
