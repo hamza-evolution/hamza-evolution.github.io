@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1.0'>
+<title>HAMZA EVOLUTION // NEURAL OPS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
+body{background:#03070b;color:#00ff41;overflow-x:hidden}
+canvas{position:fixed;top:0;left:0;z-index:-1;opacity:0.28}
+.wrap{max-width:960px;margin:0 auto;padding:32px 18px}
+.hud{background:rgba(5,11,20,0.88);border:1px solid #00ff41;border-radius:12px;padding:24px;box-shadow:0 0 25px rgba(0,255,65,0.2);margin-bottom:22px}
+h1{font-size:2rem;color:#00ff41;letter-spacing:2px;text-shadow:0 0 10px #00ff41}
+.sub{color:#00e5ff;margin:8px 0 16px;font-size:0.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.card{background:#07101d;border:1px solid #00e5ff;border-radius:10px;padding:16px;transition:0.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 18px rgba(0,229,255,0.4);border-color:#00ff41}
+.card h3{color:#ff0055;margin-bottom:8px}
+.term{background:#020408;border:1px solid #00ff41;border-radius:10px;padding:16px}
+#out{min-height:120px;max-height:240px;overflow-y:auto;color:#a7f3d0;font-size:0.9rem;line-height:1.5;margin-bottom:10px}
+.in-row{display:flex;gap:8px;align-items:center}
+input{flex:1;background:transparent;border:none;border-bottom:1px solid #00ff41;color:#00ff41;font-size:1rem;outline:none;padding:4px}
+button{background:#00ff41;color:#03070b;border:none;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer}
+</style></head><body><canvas id='mtx'></canvas><div class='wrap'>
+<div class='hud'><div>[ROOT@HAMZA-EVOLUTION // ACCESS GRANTED]</div>
+<h1>MOHD HAMZA // ARCHITECT</h1>
+<div class='sub'>Autonomous AI Swarms • Cloud-Edge Gateways • US B2B Growth & Web Systems</div>
+<p>Engineering zero-latency AI pipelines, automated B2B lead engines, and high-converting digital infrastructure.</p></div>
+<div class='hud'><h2>>_ ACTIVE SYSTEMS & SERVICES</h2><div class='grid'>
+<div class='card'><h3>01 // AI Swarm Gateways</h3><p>24/7 Hybrid Cloud-Edge multi-agent routers with zero-token SQLite FTS5 bypass.</p></div>
+<div class='card'><h3>02 // US B2B Lead & SEO</h3><p>Automated Google Map-Pack SEO, high-speed landing pages, and carrier dispatch pipelines.</p></div>
+<div class='card'><h3>03 // Native Automation</h3><p>High-precision Kotlin semantic UI engines and headless cloud verification suites.</p></div>
+</div></div>
+<div class='term'><h3>>_ INTERACTIVE TERMINAL (Type: help, projects, services, github)</h3><br>
+<div id='out'>System ready. Type a command below and press Run...</div>
+<div class='in-row'><span>root@hamza:~#</span><input id='cmd' placeholder='help' onkeydown="if(event.key==='Enter')runCmd()"><button onclick='runCmd()'>Run</button></div></div></div>
+<script>
+const c=document.getElementById('mtx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+const cols=Array(Math.floor(c.width/16)).fill(1);
+setInterval(()=>{x.fillStyle='rgba(3,7,11,0.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#00ff41';x.font='15px monospace';
+cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*16,y*16);cols[i]=y*16>c.height&&Math.random()>0.975?0:y+1;});},45);
+function runCmd(){const i=document.getElementById('cmd'),o=document.getElementById('out'),v=i.value.trim().toLowerCase();
+let r='Unknown command. Try: help, projects, services, github';
+if(v==='help')r='Available commands: [projects] [services] [github] [clear]';
+if(v==='projects')r='1. Neural-Intrusion-Grid | 2. ZeroDay-Container-Mesh | 3. Shadow-Workflow-Daemon | 4. MCP-Cyber-Bridge';
+if(v==='services')r='>> USA Truck Dispatching | Google Map-Pack SEO | 48-Hr High-Speed Web Dev | Custom AI Bots';
+if(v==='github'){r='Opening GitHub Mainframe...';window.open('https://github.comhamza-evolution','_blank');}
+if(v==='clear'){o.innerHTML='';i.value='';return;}
+o.innerHTML+='<div>&gt; '+v+'<br><span style="color:#00e5ff">'+r+'</span></div>';o.scrollTop=o.scrollHeight;i.value='';}
+</script></body></html>
